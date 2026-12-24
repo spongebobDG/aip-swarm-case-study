@@ -13,7 +13,7 @@ ROS 2 Humble 기반 군집 순찰 로봇 팀 프로젝트에서 제가 담당한
 
 ## Why This Repository Exists
 
-원본 `aip-swarm-ws`는 팀 프로젝트 저장소입니다. 팀의 공개·제출 동의를 받았지만, 전체 코드를 복제해 개인 프로젝트처럼 보이게 하는 대신 본인 기여와 팀 시스템의 경계를 명확히 공개합니다.
+팀 전체 코드는 팀의 공개 동의를 받아 [aip-swarm-portfolio](https://github.com/spongebobDG/aip-swarm-portfolio)에 공개했습니다. 이 저장소는 그중 제가 맡은 부분과 팀이 만든 부분의 경계만 따로 설명합니다.
 
 ## Project Context
 
@@ -42,7 +42,7 @@ Vehicle sensors / cameras
 
 자세한 경계는 [CONTRIBUTIONS.md](CONTRIBUTIONS.md)를 참고하십시오.
 
-## Technical Decisions I Can Explain
+## Technical Decisions
 
 ### 1. 관제와 로봇 제어의 경계
 
@@ -56,10 +56,16 @@ Vehicle sensors / cameras
 
 서브 차량은 자신의 namespace와 구동 인터페이스를 유지하고 중앙 시스템은 계약된 토픽을 통해 상태와 명령을 교환하도록 구성했습니다.
 
+## Result
+
+시뮬레이션에서는 3대의 상태와 위치를 함께 표시했습니다. 실차 최종 시연에서는 **3대 동시 구동에 실패**했고 메인 차량만 정상 동작했습니다.
+
+차량을 한 대씩 시험할 때는 문제가 없었지만, 3대가 영상을 함께 보내자 무선 대역폭이 부족해져 제어 명령과 상태 전달까지 늦어졌습니다. 다시 만든다면 제어·상태와 영상의 채널을 나누고, 두 번째 차량을 붙이는 시점부터 통합 부하 시험을 하겠습니다.
+
 ## Evidence Policy
 
 - 원본 저장소의 많은 커밋이 공용 `AIP Team` 저자로 기록되어 commit count를 개인 기여 증거로 사용하지 않습니다.
-- 팀 동의가 확인된 문서와 설명을 공개했으며, 원본 전체 코드는 이 저장소에 복제하지 않았습니다.
+- 전체 코드는 aip-swarm-portfolio에 있으며, 이 저장소에는 설명 문서만 둡니다.
 - 코드나 영상은 팀 합의 범위와 개인 기여 경계가 확인된 자료만 이후 추가합니다.
 
 ## Current Limitations
@@ -67,11 +73,6 @@ Vehicle sensors / cameras
 - 이 저장소는 실행 가능한 전체 swarm workspace가 아니라 contribution case study입니다.
 - `gz_ros2_control` 설정과 관련 장애 해결은 팀 시스템 설명에 포함되지만 제 개인 구현으로 표시하지 않습니다.
 - 정량 성능은 원본 실험 로그가 개인 담당 기능과 직접 연결되는 경우에만 추가할 예정입니다.
-
-## Interview Summary
-
-- **30초:** “군집 시스템 전체를 제가 만들었다고 주장하지 않고, 팀 안에서 제가 맡은 카메라 비전·웹 관제·서브 차량 구동의 인터페이스와 통합 경험을 정리했습니다.”
-- **3분:** 문제 정의 → 담당 경계 → ROS 2 인터페이스 → 관제와 제어의 안전 경계 → 팀 통합 과정 순서로 설명합니다.
 
 ## Related Portfolio
 
